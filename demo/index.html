@@ -356,6 +356,34 @@ table.t .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap
 @media(max-width:1000px){.ex-grid{grid-template-columns:1fr}.ex-pdvs{grid-template-columns:1fr}}
 @media(max-width:760px){.ex-kpis{grid-template-columns:1fr 1fr;gap:10px}.ex-k{padding:14px}.ex-k .v{font-size:var(--fs-xl)}.ex-upd{display:none}.ex-status{padding:14px}}
 .mob .ex-kpis{grid-template-columns:1fr 1fr}.mob .ex-grid,.mob .ex-pdvs{grid-template-columns:1fr}.mob .ex-upd{display:none}
+.kts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 20px}.kts.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kt{position:relative;overflow:hidden;background:var(--s);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px 40px;display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;color:inherit}
+button.kt{cursor:pointer}button.kt:hover{border-color:var(--line2)}
+.kt .l{color:var(--mut);font-size:var(--fs-sm)}.kt .v{font-size:var(--fs-2xl);font-weight:700;color:var(--brand);line-height:1.15;font-variant-numeric:tabular-nums}.kt .h{font-size:var(--fs-xs);color:var(--mut);position:relative;z-index:1}
+.spk{position:absolute;left:0;right:0;bottom:0;width:100%;height:34px}
+.dash2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.dash2>*{min-width:0}
+.dnw{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.dn{position:relative;width:170px;height:170px;flex:none}.dn svg{width:100%;height:100%;transform:none}
+.dn-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.dn-c b{font-size:var(--fs-xl);color:var(--brand)}.dn-c span{font-size:var(--fs-xs);color:var(--mut)}
+.dn-l{list-style:none;margin:0;padding:0;display:grid;gap:8px;flex:1;min-width:160px}.dn-l li{display:flex;gap:10px;align-items:center;font-size:var(--fs-sm)}.dn-l i{width:12px;height:12px;border-radius:3px;flex:none}.dn-l b{margin-left:auto}
+.insl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ins{display:flex;gap:10px;align-items:flex-start;font-size:var(--fs-sm);padding:10px 12px;border-radius:var(--r-md);background:var(--ib);color:var(--ink)}.ins .ic{flex:none;margin-top:1px}
+.ins-ok{background:var(--okb)}.ins-warn{background:var(--wb)}.ins-err{background:var(--eb)}
+.vb{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:190px}
+.vbc{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:var(--fs-xs);color:var(--mut)}
+.vbt{flex:1;width:100%;max-width:46px;background:var(--soft);border-radius:8px;display:flex;align-items:flex-end;overflow:hidden}.vbt div{width:100%;background:var(--mut2);border-radius:8px 8px 0 0}.vbt div.hi{background:var(--act)}
+.vbv{font-weight:600;color:var(--ink);min-height:16px}
+.stk{display:flex;height:28px;border-radius:8px;overflow:hidden;gap:2px;background:var(--soft)}
+.tabsc{overflow-x:auto;margin:0 0 16px;-webkit-overflow-scrolling:touch}.tabsc .seg{margin:0;width:max-content}
+.cta-rep{display:flex;align-items:center;gap:18px;width:100%;margin:4px 0 24px;padding:18px 20px;border:0;border-radius:var(--r-lg);background:var(--brand);color:#fff;font:inherit;text-align:left;cursor:pointer}
+.cta-rep:hover{background:#552b2b}.cta-rep:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.cr-ic{width:52px;height:52px;border-radius:14px;background:var(--amber);color:var(--brand);display:grid;place-items:center;flex:none}
+.cr-t{display:flex;flex-direction:column;gap:2px;min-width:0}.cr-t b{font-size:var(--fs-lg)}.cr-t span{font-size:var(--fs-sm);opacity:.85}
+.cr-n{display:flex;gap:22px;margin-left:auto}.cr-n span{display:flex;flex-direction:column}.cr-n small{font-size:var(--fs-xs);opacity:.8}.cr-n b{font-size:var(--fs-md)}
+.cr-go{display:flex;align-items:center;gap:4px;font-weight:700;color:var(--amber);white-space:nowrap}
+@media(max-width:1000px){.dash2{grid-template-columns:1fr}.cr-n{display:none}}
+@media(max-width:760px){.kts,.kts.k4{grid-template-columns:1fr 1fr;gap:10px}.kt{padding:14px 14px 38px}.kt .v{font-size:var(--fs-xl)}.cta-rep{flex-wrap:wrap;gap:12px}.cr-go{width:100%}.dn{width:150px;height:150px}}
+.mob .kts,.mob .kts.k4{grid-template-columns:1fr 1fr}.mob .dash2{grid-template-columns:1fr}.mob .cr-n{display:none}.mob .cta-rep{flex-wrap:wrap}.mob .cr-go{width:100%}
 </style>
 </head>
 <body>
@@ -598,13 +626,13 @@ const SCR={};
 SCR.inicio=()=>{const r=ui.role,A=attention();let st=[],qa=[];
   if(r==='op'){const t=stats('hoje'),my=S.orders.filter(o=>o.pdv===myLabel()&&o.date===TODAY),cg=S.cargas.filter(c=>c.pdv==='sp'&&(c.st==='chegou'||c.st==='transito')),ch=cg.filter(c=>c.st==='chegou').length;
     st=[stat('Pedidos hoje',String(my.length),nf(sum(my,o=>sum(o.items,kgOf)))+' kg','go:pedidos'),stat('Cargas a receber',String(cg.length),ch?ch+' já chegou':'Nenhuma chegou ainda','go:cargas'),stat('Estoque disponível',nf(sum(S.products,p=>p.stock))+' cx',(n=>n?n+(n>1?' variedades em baixa':' variedade em baixa'):'Tudo dentro do mínimo')(S.products.filter(p=>p.stock<=p.min).length),'go:estoque'),stat('Vendas hoje',brl(t.rev),t.nSales+' vendas','go:vendas')];
-    qa=[['flow','order','send','Novo pedido'],['flow','sale','tag','Registrar venda'],['flow','conf','camera','Conferir carga'],['go','estoque','box','Consultar estoque']]}
+    qa=[['flow','order','send','Novo pedido'],['flow','sale','tag','Registrar venda'],['flow','conf','camera','Conferir carga'],['go','relatorios:painel','chart','Relatórios'],['go','estoque','box','Consultar estoque']]}
   if(r==='adm'){const t=S.orders.filter(o=>o.date===TODAY),w=S.orders.filter(o=>o.date>=dayStr(-6)),tr=S.cargas.filter(c=>c.st==='transito'),dv=S.cargas.filter(c=>c.st==='divergencia'),pp=S.pdvs.filter(p=>pdvPend(p).length);
     st=[stat('Pedidos recebidos',String(t.length),w.length+' nos últimos 7 dias','go:pedidos'),stat('Cargas em trânsito',String(tr.length),nf(sum(tr,cxOf))+' caixas','go:cargas'),stat('Divergências',String(dv.length),dv.length?'Para resolver':'Nenhuma aberta','go:cargas:recebidas'),stat('Pontos com pendências',pp.length+' de '+S.pdvs.length,pp.map(p=>pdvShort(p.id)).join(', ')||'Todos em dia','go:pontos')];
-    qa=[['go','pedidos','send','Ver pedidos'],['go','cargas','truck','Acompanhar cargas'],['go','pontos','store','Pontos de venda'],['go','relatorios','chart','Relatórios']]}
+    qa=[['go','relatorios:painel','chart','Relatórios'],['go','pedidos','send','Ver pedidos'],['go','cargas','truck','Acompanhar cargas'],['go','pontos','store','Pontos de venda']]}
   if(r==='prod'){const D=S.pdvs.map(p=>[p,pdvData(p)]),best=[...D].sort((a,b)=>b[1].rev7-a[1].rev7)[0];
     st=[stat('Volume disponível',nf(sum(D,x=>stockTot(x[1].stock)))+' cx','Nos 3 pontos','go:estoque'),stat('Melhor ponto',pdvShort(best[0].id),brl(best[1].rev7)+' em 7 dias','go:relatorios:pontos')];
-    qa=[['flow','saida','truck','Registrar saída'],['go','cargas','truck','Envios de carga'],['go','estoque','box','Estoque por ponto'],['go','relatorios:pontos','chart','Comparar pontos']]}
+    qa=[['go','relatorios:painel','chart','Relatórios'],['flow','saida','truck','Registrar saída'],['go','cargas','truck','Envios de carga'],['go','relatorios:pontos','store','Comparar pontos']]}
   const shown=ui.allAttn?A:A.slice(0,3);
   const att=A.length?blk('Precisa de atenção',box(shown.map(x=>li({a:'at',v:x.a,icon:x.ic,lv:x.lv,t:esc(x.t),d:esc(x.d)})).join('')+(A.length>3?`<button class="more-row" data-a="allAttn">${ui.allAttn?'Mostrar menos':'Ver todas ('+A.length+')'}</button>`:''))):'';
   const sub=r==='op'?myLabel():r==='adm'?'Administração central · LM Frutas':'LM Frutas · Petrolina';
@@ -612,9 +640,9 @@ SCR.inicio=()=>{const r=ui.role,A=attention();let st=[],qa=[];
   const exec=r!=='op';
   return {title:greet()+', '+ROLES[r].user,sub:sub+' · '+TODAY_LONG,hello:true,body:`
     ${isM()?`<p style="margin:0 0 12px">${DEMO('Dados de demonstração')}</p>`:''}
-    ${exec?execDash()+(r==='adm'?blk('Hoje na operação',statsBox(st)):''):statsBox(st)}
+    ${exec?execDash()+(r==='adm'?blk('Hoje na operação',statsBox(st)):''):opDash()}
     ${att}
-    ${blk('O que você quer fazer?',`<div class="qa">${qa.map(([a,v,i,l],k)=>`<button class="${k===0&&r!=='adm'?'pri':''}" data-a="${a==='flow'?'flow':'at'}" data-v="${a==='flow'?v:'go:'+v}">${ic(i,26)}${l}</button>`).join('')}</div>`)}`}};
+    ${blk('O que você quer fazer?',`<div class="qa">${qa.map(([a,v,i,l],k)=>`<button class="${k===0?'pri':''}" data-a="${a==='flow'?'flow':'at'}" data-v="${a==='flow'?v:'go:'+v}">${ic(i,26)}${l}</button>`).join('')}</div>`)}`}};
 function ordersList(){const op=ui.role==='op',q=norm(ui.q.pedidos||''),qd=cnpjD(ui.q.pedidos||'');
   let l=S.orders.filter(o=>(op?o.pdv===myLabel():ui.pf==='todos'||pdvOfOrder(o)===ui.pf)&&(ui.os==='todos'||o.wa===ui.os)&&(!q||norm(o.num+' '+o.co.razao+' '+(o.co.fantasia||'')).includes(q)||(qd.length>=3&&o.cnpj.includes(qd)))).sort((a,b)=>a.num<b.num?1:-1);
   if(!l.length)return empty('Tente outro número, nome ou CNPJ.','Nenhum pedido encontrado');
@@ -680,9 +708,12 @@ SCR.financeiro=()=>{const tab=ui.tab.fin,rec=openRec(),late=rec.filter(r=>r.due<
     <details class="more" style="margin-top:20px"><summary>Fluxo de caixa dos últimos 14 dias</summary><div><div class="fig" data-chart="cash14"></div><div class="legend"><span><i style="background:#2F6B45"></i>Entradas</span><span><i style="background:#B3261E"></i>Saídas</span></div></div></details>
     <details class="more"><summary>Por que o resultado é diferente do caixa?</summary><div><p class="sub" style="margin:0">Nos últimos 7 dias o resultado estimado foi <b>${brl(w.result)}</b> e o caixa variou <b>${brl(sum(cin)+sum(cout))}</b>. A diferença vem de vendas a prazo ainda não recebidas, compras a prazo ainda não pagas e mercadoria parada no estoque. Receber uma venda a prazo não cria outra venda.</p></div></details>
     ${ui.role==='adm'?blk('A receber por ponto',box(S.pdvs.map(p=>li({a:'pdvDetail',v:p.id,t:esc(p.name),d:p.city,r:`<b>${brl(pdvData(p).receber)}</b>`})).join(''))):''}`}};
-SCR.relatorios=()=>{const r=ui.role,T=r==='op'?[['resultado','Resultado'],['produtos','Produtos'],['oportunidades','Oportunidades'],['historico','Histórico']]:r==='adm'?[['resultado','Resultado'],['pontos','Pontos'],['produtos','Produtos'],['oportunidades','Oportunidades'],['historico','Histórico']]:[['pontos','Pontos'],['produtos','Produtos']];
+SCR.relatorios=()=>{const r=ui.role,T=r==='op'?[['painel','Painel'],['resultado','Resultado'],['produtos','Produtos'],['clientes','Clientes'],['estoque','Estoque'],['oportunidades','Oportunidades'],['historico','Histórico']]:r==='adm'?[['painel','Painel'],['pontos','Pontos'],['resultado','Resultado'],['produtos','Produtos'],['clientes','Clientes'],['estoque','Estoque'],['oportunidades','Oportunidades'],['historico','Histórico']]:[['painel','Painel'],['pontos','Pontos'],['produtos','Produtos'],['clientes','Clientes'],['estoque','Estoque']];
   if(!T.some(x=>x[0]===ui.tab.rel))ui.tab.rel=T[0][0];const tab=ui.tab.rel;let body='';
   const perChips=`<div class="chips">${chip('Hoje',ui.per==='hoje','per','hoje')}${chip('7 dias',ui.per==='7d','per','7d')}${chip('14 dias',ui.per==='14d','per','14d')}</div>`;
+  if(tab==='painel')body=repPainel();
+  if(tab==='clientes')body=repClientes();
+  if(tab==='estoque')body=repEstoque();
   if(tab==='resultado'){const st=stats(ui.per),L=st.list.filter(x=>x.rev>0),bv=[...L].sort((a,b)=>b.rev-a.rev)[0],bm=[...L].sort((a,b)=>b.margin-a.margin)[0],perL={hoje:'hoje','7d':'nos últimos 7 dias','14d':'nos últimos 14 dias'}[ui.per];
     const ins=[];if(bv&&bm)ins.push(bv.p.id===bm.p.id?`${esc(bv.p.name)} vendeu mais e teve a melhor margem.`:`${esc(bv.p.name)} vendeu mais, mas ${esc(bm.p.name)} teve a melhor margem (${pct(bm.margin)}).`);
     if(st.loss)ins.push(`As perdas somaram ${brl(st.loss)}, cerca de ${pct(st.lossPct)} do que saiu do estoque.`);
@@ -712,7 +743,7 @@ SCR.relatorios=()=>{const r=ui.role,T=r==='op'?[['resultado','Resultado'],['prod
     S.cash.filter(c=>c.kind==='recebimento'||c.kind==='pagamento'||c.kind==='despesa').forEach(c=>ev.push({k:'financeiro',id:c.id,date:c.date,t:c.desc,d:({recebimento:'Recebimento',pagamento:'Pagamento',despesa:'Despesa'})[c.kind],v:c.amount}));
     const l=ev.filter(e=>ui.hf==='todos'||e.k===ui.hf).sort((a,b)=>a.date===b.date?nOf(b.id)-nOf(a.id):a.date<b.date?1:-1).slice(0,50);
     body=`<div class="chips scroll">${[['todos','Tudo'],['vendas','Vendas'],['compras','Recebimentos'],['perdas','Perdas'],['financeiro','Financeiro']].map(([k,t])=>chip(t,ui.hf===k,'hf',k)).join('')}</div>`+box(l.map(e=>li({a:'noop',chev:false,t:esc(e.t),d:(e.date===TODAY?'Hoje':fmtD(e.date))+' · '+esc(e.d),r:`<b>${e.v<0?'−':'+'}${brl(Math.abs(e.v))}</b>`})).join('')||empty('Nada registrado.'))}
-  return {title:'Relatórios',sub:r==='prod'?'Como cada ponto está vendendo suas mangas.':'Resultado, produtos e oportunidades.',body:tabs(T,tab,'rtab')+body}};
+  return {title:'Relatórios',sub:r==='prod'?'Visão do negócio: pontos, produtos, clientes e estoque.':'Visão do negócio em painéis: resultado, produtos, clientes e estoque.',body:`<div class="tabsc">${tabs(T,tab,'rtab')}</div>`+body}};
 SCR.pontos=()=>({title:'Pontos de venda',sub:'Situação de cada ponto.',body:box(S.pdvs.map(p=>{const P=pdvPend(p);return li({a:'pdvDetail',v:p.id,icon:'store',lv:P.length?'warn':'ok',t:esc(pdvLabel(p)),d:'Responsável: '+esc(p.resp)+' · atualizado '+(p.sync===TODAY?'hoje às '+p.syncH:rel(p.sync)),r:P.length?bd(P.length+(P.length>1?' pendências':' pendência'),'warn'):bd('Em dia','ok')})}).join(''))});
 SCR.config=()=>{const c=ui.cfg||(ui.cfg={...S.biz}),t=ui.tab.cfg;let body=tabs([['geral','Geral'],['usuarios','Usuários'],['cadastros','Cadastros'],['integracoes','Integrações'],['arquitetura','Como funciona']],t,'cfgtab');
   if(t==='geral')body+=`<div class="box pad" style="max-width:640px">
@@ -1331,10 +1362,100 @@ function execDash(){const E=S.pdvs.map(pdvExec),c=cycle7();
   const cards=`<div class="ex-pdvs">${E.map(x=>`<button class="ex-p" data-a="at" data-v="pdv:${x.p.id}"><div class="ex-ph"><b>${esc(x.p.name)}</b>${bd(LVT[x.lv],x.lv)}</div>
     <dl><dt>Vendido 7 dias</dt><dd>${brl(x.d.rev7)} ${delta(x.d.rev7,x.prev)}</dd><dt>A receber</dt><dd>${brl(x.m.receber)}${x.vencido?` <span class="dl dn">${brl(x.vencido)} vencido</span>`:''}</dd><dt>Estoque</dt><dd>${nf(x.stock)} cx · ${isFinite(x.cob)?nf(x.cob,1)+' dias':'sem venda'}</dd></dl>
     <p class="ex-pend">${x.pend.length||x.late?ic('alert',14)+esc([...(x.late?[x.late+(x.late>1?' cargas atrasadas':' carga atrasada')]:[]),...x.pend].slice(0,2).join(' · ')):ic('check',14)+'Sem pendências'}</p><span class="hint">${esc(syncTxt(x.p))}</span></button>`).join('')}</div>`;
-  return head+kpis
+  return head+kpis+repCTA()
     +`<div class="ex-grid"><div>${blk('Vendas por dia · por ponto',chart)}</div><div>${blk('Status das cargas',pipe)}</div></div>`
     +blk('Pontos de venda',cards)
     +blk('Ciclo dos últimos 7 dias',cycleHTML())}
+/* ========== relatórios de negócio ========== */
+const MIXC=['#8B3A20','#E08A00','#3E5F7D','#2F6B45','#957661','#B3261E','#6B4E9B','#D9BDA8'];
+const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const wdOf=d=>new Date(d+'T12:00:00').getDay();
+function spark(v,c='#8B3A20'){if(!v.length)return '';const mx=Math.max(1,...v),mn=Math.min(0,...v),n=v.length,x=i=>n<2?50:i*100/(n-1),y=t=>26-(t-mn)/(mx-mn||1)*22;
+  const pts=v.map((t,i)=>x(i).toFixed(1)+','+y(t).toFixed(1)).join(' ');
+  return `<svg class="spk" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,28 ${pts} 100,28" fill="${c}" opacity=".12"/><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`}
+function donut(parts,center,sub){const tot=sum(parts,p=>p.v)||1;let acc=0;
+  const segs=parts.map(p=>{const len=p.v/tot*100,s=`<circle r="15.915" cx="21" cy="21" fill="none" stroke="${p.c}" stroke-width="6" stroke-dasharray="${len.toFixed(2)} ${(100-len).toFixed(2)}" stroke-dashoffset="${(25-acc).toFixed(2)}"/>`;acc+=len;return s}).join('');
+  return `<div class="dn"><svg viewBox="0 0 42 42" role="img" aria-label="${esc(parts.map(p=>p.l+' '+pct(p.v/tot)).join(', '))}"><circle r="15.915" cx="21" cy="21" fill="none" stroke="var(--soft)" stroke-width="6"/>${segs}</svg><div class="dn-c"><b>${center}</b><span>${sub||''}</span></div></div>
+  <ul class="dn-l">${parts.map(p=>`<li><i style="background:${p.c}"></i><span>${esc(p.l)}</span><b>${pct(p.v/tot)}</b></li>`).join('')}</ul>`}
+const kTile=(l,v,dl,sp,h='',a='')=>`<${a?'button data-a="at" data-v="'+a+'"':'div'} class="kt"><span class="l">${l}</span><span class="v">${v}</span><span class="h">${dl||''}${h?' '+h:''}</span>${sp||''}</${a?'button':'div'}>`;
+const hbars=(rows,fmt=kS,cls='')=>`<div class="bars">${rows.map(r=>`<div class="bar"><span>${esc(r.l)}</span><div class="tr"><div class="fi${r.low?' low':''}" style="width:${Math.max(0,r.w)*100}%${r.c?';background:'+r.c:''}"></div>${r.goal!=null?`<i class="goal" style="left:${r.goal*100}%"></i>`:''}</div><b>${r.t!=null?r.t:fmt(r.v)}</b></div>`).join('')}</div>`;
+const insight=(lv,t)=>`<li class="ins ins-${lv}">${ic(lv==='ok'?'check':lv==='err'?'alert':'bulb',18)}<span>${t}</span></li>`;
+const prevRange=per=>per==='7d'?{from:dayStr(-13),to:dayStr(-7)}:per==='14d'?{from:dayStr(-27),to:dayStr(-14)}:{from:dayStr(-1),to:dayStr(-1)};
+/* indicadores de São Paulo (dados registrados) */
+function bizData(per){const st=stats(per),pv=stats(prevRange(per)),hasPrev=pv.nSales>0,L=st.list.filter(x=>x.rev>0).sort((a,b)=>b.rev-a.rev),days=Object.keys(st.days);
+  let acc=0;const abc=L.map(x=>{acc+=x.rev;const share=x.rev/(st.rev||1),cum=acc/(st.rev||1);return {...x,share,cum,cls:cum-share<.8?'A':cum-share<.95?'B':'C'}});
+  const sales=S.sales.filter(s=>s.date>=st.from&&s.date<=st.to);
+  const wd=[0,0,0,0,0,0,0],wdn=[0,0,0,0,0,0,0];days.forEach(d=>{wd[wdOf(d)]+=st.days[d].rev;wdn[wdOf(d)]++});
+  const open=openRec(),late=open.filter(r=>r.due<TODAY),ag=[['A vencer',open.filter(r=>r.due>=TODAY)],['Vencido 1 a 7 dias',late.filter(r=>diff(r.due,TODAY)<=7)],['Vencido 8 a 15 dias',late.filter(r=>diff(r.due,TODAY)>7&&diff(r.due,TODAY)<=15)],['Vencido há mais de 15 dias',late.filter(r=>diff(r.due,TODAY)>15)]].map(([l,a])=>({l,v:sum(a),n:a.length}));
+  const paid=S.receivables.filter(r=>r.status==='recebido'&&r.paidAt),prazo=paid.length?sum(paid,r=>diff(r.date,r.paidAt))/paid.length:null,atraso=paid.length?paid.filter(r=>r.paidAt>r.due).length/paid.length:null;
+  const cust=S.customers.map(c=>{const cs=sales.filter(s=>s.customerId===c.id),o=open.filter(r=>r.customerId===c.id),lt=o.filter(r=>r.due<TODAY),pr=paid.filter(r=>r.customerId===c.id),cu=st.cu[c.id]||{rev:0,profit:0,n:0};
+    return {c,rev:cu.rev,profit:cu.profit,margin:cu.rev?cu.profit/cu.rev:null,n:cs.length,ticket:cs.length?cu.rev/cs.length:0,last:cs.map(s=>s.date).sort().pop(),aberto:sum(o),vencido:sum(lt),maxAtraso:lt.length?Math.max(...lt.map(r=>diff(r.due,TODAY))):0,diasPag:pr.length?sum(pr,r=>diff(r.date,r.paidAt))/pr.length:null}}).sort((a,b)=>b.rev-a.rev);
+  const q14=stats('14d').list,stock=S.products.map(p=>{const x=q14.find(y=>y.p.id===p.id),daily=(x?x.qty:0)/14,cob=daily?p.stock/daily:Infinity;return {p,daily,cob,val:p.stock*p.avg,lv:cob<3?'err':cob>15?'warn':'ok'}}).sort((a,b)=>a.cob-b.cob);
+  const losses=S.losses.filter(l=>l.date>=st.from&&l.date<=st.to),lossBy={};losses.forEach(l=>lossBy[l.reason]=(lossBy[l.reason]||0)+l.cost);
+  const in7=open.filter(r=>r.due>=TODAY&&r.due<=dayStr(7)),out7=openPay().filter(r=>r.due<=dayStr(7));
+  return {st,pv,hasPrev,L,abc,days,wd,wdn,ag,open,late,prazo,atraso,cust,stock,lossBy,ticket:st.nSales?st.rev/st.nSales:0,pticket:pv.nSales?pv.rev/pv.nSales:0,in7:sum(in7),out7:sum(out7)}}
+function bizInsights(B,max=9){const I=[],g=goal(),st=B.st;
+  if(B.hasPrev){const v=(st.rev-B.pv.rev)/(B.pv.rev||1);I.push(insight(v>=0?'ok':'warn',`Faturamento ${v>=0?'subiu':'caiu'} <b>${pct(Math.abs(v))}</b> em relação ao período anterior (${brl(B.pv.rev)} → ${brl(st.rev)}).`))}
+  const A=B.abc.filter(x=>x.cls==='A');if(A.length)I.push(insight('info',`<b>${A.map(x=>esc(x.p.name)).join(', ')}</b> ${A.length>1?'fazem':'faz'} ${pct(sum(A,x=>x.share))} do faturamento. São as variedades que não podem faltar.`));
+  const low=B.L.filter(x=>x.margin!=null&&x.margin<g);if(low.length)I.push(insight('warn',`${low.map(x=>esc(x.p.name)+' ('+pct(x.margin)+')').join(', ')} ${low.length>1?'estão':'está'} abaixo da meta de margem de ${S.biz.goal}%. Revise preço ou custo.`));
+  const cl=B.cust.filter(c=>c.vencido>0).sort((a,b)=>b.vencido-a.vencido)[0];if(cl)I.push(insight('err',`<b>${esc(cl.c.name)}</b> tem ${brl(cl.vencido)} vencidos, o mais antigo há ${cl.maxAtraso} dias. Cobre antes de vender mais a prazo.`));
+  const risk=B.stock.filter(x=>x.lv==='err'&&x.daily>0);if(risk.length)I.push(insight('err',`Estoque para menos de 3 dias: ${risk.map(x=>esc(x.p.name)+' ('+nf(x.cob,1)+' dias)').join(', ')}. Peça reposição a Petrolina.`));
+  const idle=B.stock.filter(x=>x.lv==='warn');if(idle.length)I.push(insight('warn',`${brl(sum(idle,x=>x.val))} parados em ${idle.map(x=>esc(x.p.name)).join(', ')} (mais de 15 dias de estoque). Avalie promoção para girar antes de perder.`));
+  const avg=B.wd.map((v,i)=>B.wdn[i]?v/B.wdn[i]:0),bi=avg.indexOf(Math.max(...avg)),wi=avg.indexOf(Math.min(...avg.filter(x=>x>0)));if(avg[bi])I.push(insight('info',`${WD[bi]} é o dia mais forte (média ${brl(avg[bi])}); ${WD[wi]} o mais fraco (${brl(avg[wi])}). Ajuste a reposição e a equipe.`));
+  return `<ul class="insl">${I.slice(0,max).join('')}</ul>`}
+const perSel=()=>`<div class="chips">${chip('7 dias',ui.per!=='14d','per','7d')}${chip('14 dias',ui.per==='14d','per','14d')}</div>`;
+const curPer=()=>ui.per==='14d'?'14d':'7d';
+const srcNote=()=>ui.role==='op'?'':`<p class="note">Indicadores detalhados de São Paulo, o ponto que registra tudo no sistema. Recife e Salvador entram nos totais da rede pelo último envio de dados.</p>`;
+function netBlock(){const E=S.pdvs.map(pdvExec),tot=sum(E,x=>x.d.rev7),pv=sum(E,x=>x.prev);
+  return blk('Rede · 7 dias',`<div class="dash2"><div class="box pad">${donut(E.map(x=>({l:pdvShort(x.p.id),v:x.d.rev7,c:PCOL[x.p.id]})),kS(tot),'vendido')}</div>
+    <div class="box pad">${hbars(E.map(x=>({l:pdvShort(x.p.id),v:x.d.rev7,w:x.d.rev7/Math.max(...E.map(y=>y.d.rev7)),c:PCOL[x.p.id],t:kS(x.d.rev7)+' '+delta(x.d.rev7,x.prev)})))}
+    <dl class="kv" style="margin-top:16px"><dt>Total da rede</dt><dd>${brl(tot)} ${delta(tot,pv)}</dd><dt>Recebido</dt><dd>${brl(sum(E,x=>x.m.rec7))}</dd><dt>A receber</dt><dd>${brl(sum(E,x=>x.m.receber))}</dd><dt>Vencido</dt><dd>${brl(sum(E,x=>x.vencido))}</dd></dl></div></div>`)}
+function repPainel(){const per=curPer(),B=bizData(per),st=B.st,D=B.days.map(d=>st.days[d]);
+  const dl=(a,b,inv)=>B.hasPrev?delta(a,b).replace(inv?'up':'@@','dn'):'';
+  const tiles=`<div class="kts">${kTile('Faturamento',brl(st.rev),B.hasPrev?delta(st.rev,B.pv.rev):'',spark(D.map(x=>x.rev)),'vs. anterior')}
+    ${kTile('Margem bruta',pct(st.margin),B.hasPrev&&B.pv.margin!=null?`<span class="dl ${st.margin>=B.pv.margin?'up':'dn'}">${st.margin>=B.pv.margin?'▲':'▼'} ${nf(Math.abs(st.margin-B.pv.margin)*100,1)} p.p.</span>`:'',spark(D.map(x=>x.rev?x.profit/x.rev:0),'#2F6B45'),'meta '+S.biz.goal+'%')}
+    ${kTile('Resultado estimado',brl(st.result),B.hasPrev?delta(st.result,B.pv.result):'',spark(D.map(x=>x.profit),'#E08A00'))}
+    ${kTile('Ticket médio',brl(B.ticket),B.hasPrev?delta(B.ticket,B.pticket):'','',st.nSales+' vendas')}
+    ${kTile('Perdas',pct(st.lossPct),'','',brl(st.loss)+' no período')}
+    ${kTile('Recebimento',B.prazo==null?'—':nf(B.prazo,0)+' dias',B.atraso?`<span class="dl dn">${pct(B.atraso)} pagaram com atraso</span>`:'','','prazo médio real')}</div>`;
+  const mixTop=B.L.slice(0,5),rest=sum(B.L.slice(5),x=>x.rev),mix=[...mixTop.map((x,i)=>({l:x.p.name,v:x.rev,c:MIXC[i]})),...(rest?[{l:'Outras',v:rest,c:'#D9BDA8'}]:[])];
+  const mxM=Math.max(.4,...B.L.map(x=>x.margin||0)),g=goal();
+  const avg=B.wd.map((v,i)=>B.wdn[i]?v/B.wdn[i]:0),mxW=Math.max(1,...avg);
+  const wd=`<div class="vb">${[1,2,3,4,5,6,0].map(i=>`<div class="vbc"><span class="vbv">${avg[i]?kS(avg[i]):''}</span><div class="vbt"><div style="height:${avg[i]/mxW*100}%"${avg[i]===mxW?' class="hi"':''}></div></div><span>${WD[i]}</span></div>`).join('')}</div>`;
+  const agT=sum(B.ag,a=>a.v)||1,agC=['#2F6B45','#E08A00','#B3261E','#7A1E16'];
+  const aging=`<div class="stk">${B.ag.map((a,i)=>a.v?`<div style="flex:${a.v};background:${agC[i]}" title="${a.l}"></div>`:'').join('')}</div><ul class="ex-leg" style="margin-top:14px">${B.ag.map((a,i)=>`<li><i style="background:${agC[i]}"></i>${a.l}<span class="hint" style="margin-left:6px">${a.n} ${a.n===1?'conta':'contas'}</span><b>${brl(a.v)}</b></li>`).join('')}</ul>`;
+  return perSel()+tiles+(ui.role==='op'?'':netBlock())+blk('Leitura rápida',`<div class="box pad">${bizInsights(B)}</div>`)
+    +`<div class="dash2">${blk('De onde vem o faturamento',`<div class="box pad dnw">${mix.length?donut(mix,kS(st.rev),'faturado'):empty('Sem vendas no período.')}</div>`)}${blk('Margem por variedade',`<div class="box pad">${hbars([...B.L].sort((a,b)=>b.margin-a.margin).map(x=>({l:x.p.name,w:Math.max(0,x.margin)/mxM,goal:g/mxM,low:x.margin<g,t:pct(x.margin)})))}<p class="note">Linha = meta de ${S.biz.goal}%. Laranja = abaixo da meta.</p></div>`)}</div>`
+    +`<div class="dash2">${blk('Venda média por dia da semana',`<div class="box pad">${wd}</div>`)}${blk('Dinheiro a receber por prazo',`<div class="box pad">${aging}<p class="note">Próximos 7 dias: entram ${brl(B.in7)} e saem ${brl(B.out7)} em contas a pagar.</p></div>`)}</div>`
+    +blk('Vendas, compras e lucro por dia',`<div class="box pad"><div class="fig" data-chart="cv14"></div><div class="legend"><span><i style="background:#8B3A20"></i>Vendas</span><span><i style="background:#957661"></i>Compras</span><span><i style="background:#FFAB42"></i>Lucro bruto</span></div></div>`)
+    +srcNote()+`<p class="note">Valores estimados pelo custo médio. Não são resultados contábeis.</p>`}
+function repClientes(){const B=bizData(curPer()),C=B.cust,mx=Math.max(1,...C.map(c=>c.rev)),tot=sum(C,c=>c.rev)||1;
+  const flag=c=>c.vencido?bd('Atrasado '+c.maxAtraso+'d','err'):c.aberto?bd('Em dia','ok'):bd('À vista','mut');
+  const table=isM()?C.map(c=>`<div class="box pad" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(c.c.name)}</b>${flag(c)}</div><dl class="kv" style="margin-top:10px"><dt>Faturamento</dt><dd>${brl(c.rev)} · ${pct(c.rev/tot)}</dd><dt>Margem</dt><dd>${pct(c.margin)}</dd><dt>Compras · ticket</dt><dd>${c.n} · ${brl(c.ticket)}</dd><dt>Em aberto</dt><dd>${brl(c.aberto)}</dd><dt>Vencido</dt><dd>${brl(c.vencido)}</dd><dt>Paga em média</dt><dd>${c.diasPag==null?'—':nf(c.diasPag,0)+' dias'}</dd></dl></div>`).join('')
+    :box(`<div class="scroll" tabindex="0" role="region" aria-label="Ranking de clientes"><table class="t"><thead><tr><th>Cliente</th><th class="r">Faturamento</th><th class="r">Margem</th><th class="r">Compras</th><th class="r">Ticket</th><th class="r">Em aberto</th><th class="r">Vencido</th><th class="r">Paga em</th></tr></thead><tbody>${C.map(c=>`<tr><td><b>${esc(c.c.name)}</b><br>${flag(c)}</td><td class="r">${brl(c.rev)}<br><span class="hint">${pct(c.rev/tot)}</span></td><td class="r">${pct(c.margin)}</td><td class="r">${c.n}</td><td class="r">${brl(c.ticket)}</td><td class="r">${brl(c.aberto)}</td><td class="r">${c.vencido?`<b style="color:var(--et)">${brl(c.vencido)}</b>`:'—'}</td><td class="r">${c.diasPag==null?'—':nf(c.diasPag,0)+' d'}</td></tr>`).join('')}</tbody></table></div>`);
+  const I=[],top=C[0];if(top&&top.rev)I.push(insight(top.rev/tot>.4?'warn':'info',`<b>${esc(top.c.name)}</b> responde por ${pct(top.rev/tot)} do faturamento${top.rev/tot>.4?'. Dependência alta de um só cliente.':'.'}`));
+  const bm=[...C].filter(c=>c.rev).sort((a,b)=>b.margin-a.margin)[0];if(bm)I.push(insight('ok',`Melhor margem: <b>${esc(bm.c.name)}</b> (${pct(bm.margin)}).`));
+  C.filter(c=>c.vencido).forEach(c=>I.push(insight('err',`<b>${esc(c.c.name)}</b>: ${brl(c.vencido)} vencidos há até ${c.maxAtraso} dias.`)));
+  return perSel()+`<div class="dash2">${blk('Quem mais compra',`<div class="box pad">${hbars(C.map(c=>({l:c.c.name,v:c.rev,w:c.rev/mx,t:kS(c.rev)})))}</div>`)}${blk('Leitura rápida',`<div class="box pad"><ul class="insl">${I.join('')}</ul></div>`)}</div>`+blk('Ranking de clientes',table)+srcNote()}
+function repEstoque(){const B=bizData('14d'),X=B.stock,mxC=20,val=sum(X,x=>x.val),col={err:'var(--err)',warn:'var(--warn)',ok:'var(--ok)'};
+  const cnt=k=>X.filter(x=>x.lv===k).length;
+  const abc=B.abc,mxR=Math.max(1,...abc.map(x=>x.rev));
+  const L=Object.entries(B.lossBy).sort((a,b)=>b[1]-a[1]),mxL=Math.max(1,...L.map(x=>x[1]));
+  return `<div class="kts k4">${kTile('Estoque total',nf(sum(X,x=>x.p.stock))+' cx','','',brl(val)+' pelo custo')}${kTile('Risco de faltar',String(cnt('err')),'','','variedades com menos de 3 dias','')}${kTile('Parado',String(cnt('warn')),'','',brl(sum(X.filter(x=>x.lv==='warn'),x=>x.val))+' com mais de 15 dias')}${kTile('Saudável',String(cnt('ok')),'','','entre 3 e 15 dias')}</div>`
+    +`<div class="dash2">${blk('Dias de estoque por variedade',`<div class="box pad">${hbars(X.map(x=>({l:x.p.name,w:isFinite(x.cob)?Math.min(1,x.cob/mxC):1,c:col[x.lv],t:isFinite(x.cob)?nf(x.cob,1)+' dias':'sem venda'})))}<p class="note">Pelo ritmo de venda dos últimos 14 dias. Vermelho: menos de 3 dias. Laranja: mais de 15 dias (escala até 20).</p></div>`)}
+    ${blk('Curva ABC · faturamento 14 dias',`<div class="box pad">${hbars(abc.map(x=>({l:x.p.name,w:x.rev/mxR,c:x.cls==='A'?'#8B3A20':x.cls==='B'?'#E08A00':'#D9BDA8',t:x.cls+' · '+pct(x.cum)})))}<p class="note">A = 80% do faturamento, B = até 95%, C = o resto. Percentual acumulado.</p></div>`)}</div>`
+    +blk('Perdas por motivo · 14 dias',`<div class="box pad">${L.length?hbars(L.map(([k,v])=>({l:k,w:v/mxL,c:'#B3261E',t:brl(v)}))):empty('Nenhuma perda registrada.')}</div>`)+srcNote()}
+
+function repCTA(){const st=stats('7d'),E=S.pdvs.map(pdvExec),net=ui.role!=='op';
+  const a=net?[['Vendido na rede',brl(sum(E,x=>x.d.rev7))],['Margem SP',pct(st.margin)],['Vencido',brl(sum(E,x=>x.vencido))]]:[['Faturamento 7 dias',brl(st.rev)],['Margem',pct(st.margin)],['Vencido',brl(sum(openRec().filter(r=>r.due<TODAY)))]];
+  return `<button class="cta-rep" data-a="go" data-v="relatorios:painel"><span class="cr-ic">${ic('chart',28)}</span><span class="cr-t"><b>Relatórios do negócio</b><span>Faturamento, margem, clientes, estoque${net?' e pontos':''} em painéis</span></span><span class="cr-n">${a.map(([l,v])=>`<span><small>${l}</small><b>${v}</b></span>`).join('')}</span><span class="cr-go">Abrir relatórios ${ic('chev',18)}</span></button>`}
+function opDash(){const B=bizData('7d'),st=B.st,D=B.days.map(d=>st.days[d]),t=stats('hoje'),cob=sum(S.products,p=>p.stock)/Math.max(1,sum(stats('14d').list,x=>x.qty)/14);
+  const mix=B.L.slice(0,4).map((x,i)=>({l:x.p.name,v:x.rev,c:MIXC[i]})),rest=sum(B.L.slice(4),x=>x.rev);if(rest)mix.push({l:'Outras',v:rest,c:'#D9BDA8'});
+  return `<div class="kts k4">${kTile('Vendas hoje',brl(t.rev),'','',t.nSales+' vendas','go:vendas')}${kTile('Vendas · 7 dias',brl(st.rev),B.hasPrev?delta(st.rev,B.pv.rev):'',spark(D.map(x=>x.rev)),'vs. semana anterior','go:relatorios:painel')}${kTile('Margem · 7 dias',pct(st.margin),'',spark(D.map(x=>x.rev?x.profit/x.rev:0),'#2F6B45'),'meta '+S.biz.goal+'%','go:relatorios:produtos')}${kTile('A receber',brl(sum(B.open)),B.late.length?`<span class="dl dn">${brl(sum(B.late))} vencido</span>`:'','','','go:financeiro')}</div>`
+    +repCTA()
+    +`<div class="dash2">${blk('O que mais vendeu · 7 dias',`<div class="box pad dnw">${mix.length?donut(mix,kS(st.rev),'faturado'):empty('Sem vendas.')}</div>`)}${blk('Leitura rápida',`<div class="box pad">${bizInsights(B,3)}<button class="lnk" data-a="go" data-v="relatorios:painel">Ver análise completa</button></div>`)}</div>`
+    +`<p class="note" style="margin-top:8px">Estoque total: ${nf(sum(S.products,p=>p.stock))} cx, cobre cerca de ${nf(cob,1)} dias de venda.</p>`}
+
 /* ========== gráficos ========== */
 function niceMax(m){const p=10**Math.floor(Math.log10(m||1)),n=m/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p}
 function axes(W,H,labels,max,pl,pr,pt,pb){const ih=H-pt-pb,y=v=>pt+ih-(v/max)*ih;let g='';for(let t=0;t<=4;t++){const v=max*t/4,yy=y(v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="#F0E2D4"/><text x="${pl-6}" y="${yy+4}" text-anchor="end" class="tk">${kS(v)}</text>`}return {g,y}}
