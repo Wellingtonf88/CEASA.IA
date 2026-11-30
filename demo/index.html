@@ -333,6 +333,29 @@ table.t .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap
 .mob .cycle .c>div{display:flex;flex-direction:column;align-items:flex-end}
 .stale{color:var(--mut2)!important}
 @media(max-width:1100px){.cycle .v{font-size:var(--fs-lg)}}
+.ex-status{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:var(--r-lg);margin:0 0 14px;border:1px solid var(--line);background:var(--s)}
+.ex-status>div{display:flex;flex-direction:column;flex:1;min-width:0}.ex-status b{font-size:var(--fs-lg)}.ex-status>div span{color:var(--mut);font-size:var(--fs-sm)}
+.ex-dot{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 5px var(--okb);background:var(--ok)}
+.ex-status.ex-warn{background:var(--wb);border-color:#F3CF93}.ex-status.ex-warn .ex-dot{background:var(--warn);box-shadow:0 0 0 5px #FFD99E}
+.ex-status.ex-err{background:var(--eb);border-color:#F0BDB4}.ex-status.ex-err .ex-dot{background:var(--err);box-shadow:0 0 0 5px #F6CBC3}
+.ex-upd{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:var(--fs-xs);white-space:nowrap}
+.ex-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 8px}
+.ex-k{background:var(--s);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px;text-align:left;display:flex;flex-direction:column;gap:4px;cursor:pointer;font:inherit;color:inherit}
+.ex-k:hover{border-color:var(--line2)}.ex-k .l{color:var(--mut);font-size:var(--fs-sm)}.ex-k .v{font-size:var(--fs-2xl);font-weight:700;color:var(--brand);line-height:1.15}.ex-k .h{font-size:var(--fs-xs);color:var(--mut)}
+.dl{font-weight:700;font-size:var(--fs-xs);white-space:nowrap}.dl.up{color:var(--ok)}.dl.dn{color:var(--et)}
+.ex-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}.ex-grid>div{min-width:0}
+.ex-bar{display:flex;gap:4px;height:44px;margin:4px 0 16px}
+.ex-seg{border:0;border-radius:8px;color:#fff;font:inherit;cursor:pointer;min-width:34px;display:grid;place-items:center}
+.s-err{background:var(--err)}.s-err2{background:#7A1E16}.s-info{background:var(--info)}.s-warn{background:var(--warn)}.s-ok{background:var(--ok)}
+.ex-leg{list-style:none;margin:0;padding:0;display:grid;gap:8px}.ex-leg li{display:flex;align-items:center;gap:10px;font-size:var(--fs-sm)}.ex-leg i{width:12px;height:12px;border-radius:3px;flex:none}.ex-leg b{margin-left:auto}
+.ex-pdvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ex-p{background:var(--s);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.ex-p:hover{border-color:var(--line2)}.ex-ph{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.ex-p dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:var(--fs-sm)}.ex-p dt{color:var(--mut)}.ex-p dd{margin:0;text-align:right;font-weight:600}
+.ex-pend{margin:0;font-size:var(--fs-sm);display:flex;gap:6px;align-items:flex-start;color:var(--ink)}
+@media(max-width:1000px){.ex-grid{grid-template-columns:1fr}.ex-pdvs{grid-template-columns:1fr}}
+@media(max-width:760px){.ex-kpis{grid-template-columns:1fr 1fr;gap:10px}.ex-k{padding:14px}.ex-k .v{font-size:var(--fs-xl)}.ex-upd{display:none}.ex-status{padding:14px}}
+.mob .ex-kpis{grid-template-columns:1fr 1fr}.mob .ex-grid,.mob .ex-pdvs{grid-template-columns:1fr}.mob .ex-upd{display:none}
 </style>
 </head>
 <body>
@@ -409,7 +432,7 @@ function addExpense(o){const id=nid('D');const rec={id,date:o.date,desc:o.desc,c
 function seed(){
   const R=rng(20261129);
   const P=(id,name,unit,cost,price,stock,min,restock,dem,sup)=>({id,name,unit,avg:cost,base:cost,last:cost,price,stock,min,restock,dem,sup});
-  S={v:8,seedDay:TODAY,seq:100,biz:{name:'LM Frutas',owner:'Antônio',goal:25,pdv:'CEAGESP São Paulo · Box 14',waDest:'Pedidos Petrolina · LM Frutas',lkSrc:'rf'},orders:[],
+  S={v:9,seedDay:TODAY,seq:100,biz:{name:'LM Frutas',owner:'Antônio',goal:25,pdv:'CEAGESP São Paulo · Box 14',waDest:'Pedidos Petrolina · LM Frutas',lkSrc:'rf'},orders:[],
     products:[P('tmy','Tommy Atkins','cx',18,22.5,700,220,700,220,'boa'),P('plm','Palmer','cx',22,32,360,80,360,110,'boa'),P('kei','Keitt','cx',20,28,180,60,180,55,'boa'),P('ken','Kent','cx',24,36,120,40,120,35,'hor'),P('had','Haden','cx',19,27,300,30,0,10,'hor'),P('esp','Espada','cx',12,17,90,30,90,28,'dsp'),P('ros','Rosa','cx',16,23,75,25,75,22,'dsp'),P('uba','Ubá','cx',13,18.5,150,50,150,45,'dsp')],
     suppliers:[{id:'dsp',name:'Cooperativa do Vale',terms:0},{id:'boa',name:'Packing LM · Petrolina',terms:14},{id:'hor',name:'Sítio Vale Verde',terms:7}],
     customers:[{id:'mc',name:'Mercado Central',terms:7,cnpj:'34502167000172'},{id:'sa',name:'Sacolão Avenida',terms:7,cnpj:'41827360000149'},{id:'rs',name:'Restaurante Sabor da Terra',terms:0,cnpj:'50736481000176'},{id:'mb',name:'Mercearia do Bairro',terms:0,cnpj:'61209347000133'}],
@@ -522,8 +545,8 @@ const pdvShort=id=>({sp:'São Paulo',rec:'Recife',ssa:'Salvador'})[id]||(pdvById
 const pdvOfOrder=o=>(S.pdvs.find(p=>pdvLabel(p)===o.pdv)||{}).id||'sp';
 function seedOps(){
   S.pdvs=[{id:'sp',name:'CEAGESP São Paulo',local:'Box 14',city:'São Paulo/SP',resp:'Antônio',sync:TODAY,syncH:'agora'},
-    {id:'rec',name:'CEASA Recife',local:'Pedra 22',city:'Recife/PE',resp:'Carla',sync:dayStr(-2),syncH:'17:40',stock:{tmy:180,plm:90,kei:40,ken:25,had:60,esp:50,ros:30,uba:70},rev7:38400,cx7:1650,receber:9200,rec7:31800,perdas:420},
-    {id:'ssa',name:'CEASA Salvador',local:'Box 7',city:'Salvador/BA',resp:'Rafael',sync:TODAY,syncH:'09:15',stock:{tmy:140,plm:70,kei:12,ken:30,had:45,esp:38,ros:22,uba:55},rev7:29100,cx7:1240,receber:6100,rec7:24600,perdas:610}];
+    {id:'rec',name:'CEASA Recife',local:'Pedra 22',city:'Recife/PE',resp:'Carla',sync:dayStr(-2),syncH:'17:40',stock:{tmy:180,plm:90,kei:40,ken:25,had:60,esp:50,ros:30,uba:70},rev7:38400,cx7:1650,receber:9200,rec7:31800,perdas:420,prev7:35600,vencido:2100,days7:[4900,5600,5200,6100,5300,6000,5300]},
+    {id:'ssa',name:'CEASA Salvador',local:'Box 7',city:'Salvador/BA',resp:'Rafael',sync:TODAY,syncH:'09:15',stock:{tmy:140,plm:70,kei:12,ken:30,had:45,esp:38,ros:22,uba:55},rev7:29100,cx7:1240,receber:6100,rec7:24600,perdas:610,prev7:31200,vencido:900,days7:[3800,4300,4100,4500,3900,4600,3900]}];
   S.users=[{nome:'Antônio',perfil:'op',pdv:'sp'},{nome:'Carla',perfil:'op',pdv:'rec'},{nome:'Rafael',perfil:'op',pdv:'ssa'},{nome:'Marta',perfil:'adm'},{nome:'Luiz',perfil:'prod'}];
   const it=(pid,cal,qty)=>({pid,cal,qty});
   S.cargas=[
@@ -586,10 +609,10 @@ SCR.inicio=()=>{const r=ui.role,A=attention();let st=[],qa=[];
   const att=A.length?blk('Precisa de atenção',box(shown.map(x=>li({a:'at',v:x.a,icon:x.ic,lv:x.lv,t:esc(x.t),d:esc(x.d)})).join('')+(A.length>3?`<button class="more-row" data-a="allAttn">${ui.allAttn?'Mostrar menos':'Ver todas ('+A.length+')'}</button>`:''))):'';
   const sub=r==='op'?myLabel():r==='adm'?'Administração central · LM Frutas':'LM Frutas · Petrolina';
   const pts=r==='prod'?blk('Pontos de venda',box(S.pdvs.map(p=>{const mm=pdvMoney(p),pe=pdvPend(p).filter(x=>!/^Sem atualiza/.test(x));return li({a:'at',v:'pdv:'+p.id,t:esc(p.name),d:syncTxt(p),r:`<b>${brl(mm.receber)}</b><span class="hint">a receber</span>${pe.length?bd(pe.length+(pe.length>1?' problemas':' problema'),'err'):''}`})}).join(''))):'';
+  const exec=r!=='op';
   return {title:greet()+', '+ROLES[r].user,sub:sub+' · '+TODAY_LONG,hello:true,body:`
     ${isM()?`<p style="margin:0 0 12px">${DEMO('Dados de demonstração')}</p>`:''}
-    ${r==='prod'?blk('Ciclo dos últimos 7 dias',cycleHTML()):''}
-    ${statsBox(st,r==="prod"?"s2":"")}${pts}
+    ${exec?execDash()+(r==='adm'?blk('Hoje na operação',statsBox(st)):''):statsBox(st)}
     ${att}
     ${blk('O que você quer fazer?',`<div class="qa">${qa.map(([a,v,i,l],k)=>`<button class="${k===0&&r!=='adm'?'pri':''}" data-a="${a==='flow'?'flow':'at'}" data-v="${a==='flow'?v:'go:'+v}">${ic(i,26)}${l}</button>`).join('')}</div>`)}`}};
 function ordersList(){const op=ui.role==='op',q=norm(ui.q.pedidos||''),qd=cnpjD(ui.q.pedidos||'');
@@ -1283,6 +1306,35 @@ function cycleHTML(){const c=cycle7();
   return `<div class="cycle" aria-label="Ciclo dos últimos 7 dias">${cell('Saiu de Petrolina',nf(c.env)+' cx','cargas em 7 dias')}${cell('Chegou nos pontos',nf(c.chg)+' cx',c.falta?nf(c.falta)+' cx a menos':'sem diferença')}${cell('Vendido',brl(c.rev7),nf(c.cx7)+' cx')}${cell('Dinheiro recebido',brl(c.rec7),'à vista e recebimentos')}${cell('A receber',brl(c.receber),'em aberto',1)}</div>
   ${c.staleP.length?`<p class="note">${ic('clock',14).replace('class="ic"','class="ic" style="display:inline;vertical-align:-2px"')} Inclui dados antigos de ${c.staleP.map(p=>p.name+' ('+fmtD(p.sync)+')').join(', ')}. Os números deste ponto podem estar desatualizados.</p>`:''}`}
 
+/* ========== painel executivo ========== */
+const PCOL={sp:'#8B3A20',rec:'#E08A00',ssa:'#3E5F7D'};
+function pdvExec(p){const d=pdvData(p),m=pdvMoney(p);let prev,vencido,days;
+  if(p.id==='sp'){prev=stats({from:dayStr(-13),to:dayStr(-7)}).rev;vencido=sum(openRec().filter(r=>r.due<TODAY));const st=stats('7d');days=Object.keys(st.days).map(k=>st.days[k].rev)}
+  else{prev=p.prev7||0;vencido=p.vencido||0;days=p.days7||[]}
+  const stock=stockTot(d.stock),cob=d.cx7?stock/(d.cx7/7):Infinity,pend=pdvPend(p),late=S.cargas.filter(c=>c.pdv===p.id&&c.st==='transito'&&c.prev<TODAY).length;
+  const lv=pend.some(x=>/Diverg|falha/.test(x))||late||cob<2?'err':pend.length||cob<3?'warn':'ok';
+  return {p,d,m,prev,vencido,days,stock,cob,pend,late,lv}}
+const delta=(a,b)=>{if(!b)return '';const v=(a-b)/b,up=v>=0;return `<span class="dl ${up?'up':'dn'}">${up?'▲':'▼'} ${pct(Math.abs(v))}</span>`};
+const LVT={ok:'Em dia',warn:'Atenção',err:'Crítico'};
+function execDash(){const E=S.pdvs.map(pdvExec),c=cycle7();
+  const rev=sum(E,x=>x.d.rev7),prev=sum(E,x=>x.prev),venc=sum(E,x=>x.vencido),stock=sum(E,x=>x.stock),cx7=sum(E,x=>x.d.cx7),cob=cx7?stock/(cx7/7):0;
+  const CG={tr:S.cargas.filter(x=>x.st==='transito'&&x.prev>=TODAY).length,at:S.cargas.filter(x=>x.st==='transito'&&x.prev<TODAY).length,ch:S.cargas.filter(x=>x.st==='chegou').length,dv:S.cargas.filter(x=>x.st==='divergencia').length,ok:S.cargas.filter(x=>x.st==='recebida'&&x.prev>=dayStr(-6)).length};
+  const nErr=E.filter(x=>x.lv==='err').length,nW=E.filter(x=>x.lv==='warn').length,glv=nErr?'err':nW?'warn':'ok';
+  const head=`<div class="ex-status ex-${glv}"><span class="ex-dot"></span><div><b>${glv==='ok'?'Operação em dia':nErr?nErr+(nErr>1?' pontos precisam':' ponto precisa')+' de ação agora':nW+(nW>1?' pontos pedem':' ponto pede')+' atenção'}</b><span>${E.map(x=>pdvShort(x.p.id)+': '+LVT[x.lv]).join(' · ')}</span></div><span class="ex-upd">${ic('clock',14)}Atualizado ${nowHM()}</span></div>`;
+  const kpi=(l,v,h,a)=>`<button class="ex-k" data-a="at" data-v="${a}"><span class="l">${l}</span><span class="v">${v}</span><span class="h">${h}</span></button>`;
+  const kpis=`<div class="ex-kpis">${kpi('Vendido · 7 dias',brl(rev),delta(rev,prev)+' vs. semana anterior','go:relatorios:pontos')}${kpi('Dinheiro recebido · 7 dias',brl(c.rec7),pct(rev?c.rec7/rev:0)+' do vendido','go:relatorios:pontos')}${kpi('A receber',brl(c.receber),venc?`<span class="dl dn">${brl(venc)} vencido</span>`:'Nada vencido','go:relatorios:pontos')}${kpi('Estoque nos pontos',nf(stock)+' cx',`Dá para ${nf(cob,1)} dias de venda`,'go:estoque')}</div>`;
+  const seg=(n,l,cls,a)=>n?`<button class="ex-seg ${cls}" style="flex:${n}" data-a="at" data-v="${a}" title="${l}: ${n}"><b>${n}</b></button>`:'';
+  const totC=CG.tr+CG.at+CG.ch+CG.dv+CG.ok;
+  const pipe=`<div class="box pad"><div class="ex-bar">${seg(CG.at,'Atrasadas','s-err','go:cargas:transito')}${seg(CG.tr,'A caminho','s-info','go:cargas:transito')}${seg(CG.ch,'Aguardando conferência','s-warn','go:cargas:chegou')}${seg(CG.dv,'Com divergência','s-err2','go:cargas:recebidas')}${seg(CG.ok,'Recebidas em 7 dias','s-ok','go:cargas:recebidas')}${totC?'':'<span class="hint">Nenhuma carga</span>'}</div>
+    <ul class="ex-leg">${[['s-err','Atrasadas',CG.at],['s-info','A caminho',CG.tr],['s-warn','Aguardando conferência',CG.ch],['s-err2','Com divergência',CG.dv],['s-ok','Recebidas (7 dias)',CG.ok]].map(([k,l,n])=>`<li><i class="${k}"></i>${l}<b>${n}</b></li>`).join('')}</ul></div>`;
+  const chart=`<div class="box pad"><div class="fig" data-chart="pdv7" style="height:200px"></div><div class="legend">${E.map(x=>`<span><i style="background:${PCOL[x.p.id]}"></i>${pdvShort(x.p.id)}</span>`).join('')}</div></div>`;
+  const cards=`<div class="ex-pdvs">${E.map(x=>`<button class="ex-p" data-a="at" data-v="pdv:${x.p.id}"><div class="ex-ph"><b>${esc(x.p.name)}</b>${bd(LVT[x.lv],x.lv)}</div>
+    <dl><dt>Vendido 7 dias</dt><dd>${brl(x.d.rev7)} ${delta(x.d.rev7,x.prev)}</dd><dt>A receber</dt><dd>${brl(x.m.receber)}${x.vencido?` <span class="dl dn">${brl(x.vencido)} vencido</span>`:''}</dd><dt>Estoque</dt><dd>${nf(x.stock)} cx · ${isFinite(x.cob)?nf(x.cob,1)+' dias':'sem venda'}</dd></dl>
+    <p class="ex-pend">${x.pend.length||x.late?ic('alert',14)+esc([...(x.late?[x.late+(x.late>1?' cargas atrasadas':' carga atrasada')]:[]),...x.pend].slice(0,2).join(' · ')):ic('check',14)+'Sem pendências'}</p><span class="hint">${esc(syncTxt(x.p))}</span></button>`).join('')}</div>`;
+  return head+kpis
+    +`<div class="ex-grid"><div>${blk('Vendas por dia · por ponto',chart)}</div><div>${blk('Status das cargas',pipe)}</div></div>`
+    +blk('Pontos de venda',cards)
+    +blk('Ciclo dos últimos 7 dias',cycleHTML())}
 /* ========== gráficos ========== */
 function niceMax(m){const p=10**Math.floor(Math.log10(m||1)),n=m/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p}
 function axes(W,H,labels,max,pl,pr,pt,pb){const ih=H-pt-pb,y=v=>pt+ih-(v/max)*ih;let g='';for(let t=0;t<=4;t++){const v=max*t/4,yy=y(v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="#F0E2D4"/><text x="${pl-6}" y="${yy+4}" text-anchor="end" class="tk">${kS(v)}</text>`}return {g,y}}
@@ -1297,6 +1349,7 @@ let ROs=[];
 function drawChart(el){const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;const k=el.dataset.chart;let svg='',lbl='';
   if(k==='cv7'||k==='cv14'){const n=k==='cv7'?7:14,st=stats({from:dayStr(-(n-1)),to:TODAY}),L=Object.keys(st.days),ser=[{v:L.map(d=>st.days[d].purch),c:'#957661',dash:1,w:2},{v:L.map(d=>st.days[d].rev),c:'#8B3A20'}];if(n===14)ser.push({v:L.map(d=>st.days[d].profit),c:'#FFAB42',area:1});svg=lineChart(W,H,L,ser);lbl='Vendas e compras por dia'}
   if(k==='cash14'){const st=stats('14d'),L=Object.keys(st.days);svg=barChart(W,H,L,L.map(d=>st.days[d].cin),L.map(d=>st.days[d].cout));lbl='Entradas e saídas de caixa por dia'}
+  if(k==='pdv7'){const L=[];for(let i=6;i>=0;i--)L.push(dayStr(-i));svg=lineChart(W,H,L,S.pdvs.map(p=>({v:pdvExec(p).days,c:PCOL[p.id]})));lbl='Vendas por dia de cada ponto nos últimos 7 dias'}
   el.innerHTML=`<svg width="${W}" height="${H}" role="img" aria-label="${lbl}">${svg}</svg>`}
 
 /* ========== navegação ========== */
@@ -1349,7 +1402,7 @@ window.addEventListener('popstate',()=>{if(hashLock)return;const h=location.hash
     ui.flow=null;ui.screen=SCR[h]&&allowed(h)?h:ui.screen;render();return}
   if(SCR[h]&&allowed(h)&&h!==ui.screen){ui.screen=h;render()}});
 function save(){try{localStorage.setItem('ceasaia',JSON.stringify(S))}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem('ceasaia')||'null');if(s&&s.v===8){S=s;return}}catch(e){}seed()}
+function load(){try{const s=JSON.parse(localStorage.getItem('ceasaia')||'null');if(s&&s.v===9){S=s;return}}catch(e){}seed()}
 function confirmModal(title,lines,note,ok,fn){ui.modal={title,body:`<dl class="kv" style="margin-top:14px">${lines.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${note?`<p class="note">${note}</p>`:''}`,ok,fn};render()}
 function setPath(obj,path,v){const k=path.split('.');let o=obj;for(let i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=v}
 function ordDetailHTML(o){const c=o.co;
