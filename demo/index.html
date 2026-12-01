@@ -460,7 +460,7 @@ function addExpense(o){const id=nid('D');const rec={id,date:o.date,desc:o.desc,c
 function seed(){
   const R=rng(20261129);
   const P=(id,name,unit,cost,price,stock,min,restock,dem,sup)=>({id,name,unit,avg:cost,base:cost,last:cost,price,stock,min,restock,dem,sup});
-  S={v:9,seedDay:TODAY,seq:100,biz:{name:'LM Frutas',owner:'Antônio',goal:25,pdv:'CEAGESP São Paulo · Box 14',waDest:'Pedidos Petrolina · LM Frutas',lkSrc:'rf'},orders:[],
+  S={v:9,seedDay:TODAY,seq:100,biz:{name:'LM Frutas',owner:'Márcio',goal:25,pdv:'CEAGESP São Paulo · Box 14',waDest:'Pedidos Petrolina · LM Frutas',lkSrc:'rf'},orders:[],
     products:[P('tmy','Tommy Atkins','cx',18,22.5,700,220,700,220,'boa'),P('plm','Palmer','cx',22,32,360,80,360,110,'boa'),P('kei','Keitt','cx',20,28,180,60,180,55,'boa'),P('ken','Kent','cx',24,36,120,40,120,35,'hor'),P('had','Haden','cx',19,27,300,30,0,10,'hor'),P('esp','Espada','cx',12,17,90,30,90,28,'dsp'),P('ros','Rosa','cx',16,23,75,25,75,22,'dsp'),P('uba','Ubá','cx',13,18.5,150,50,150,45,'dsp')],
     suppliers:[{id:'dsp',name:'Cooperativa do Vale',terms:0},{id:'boa',name:'Packing LM · Petrolina',terms:14},{id:'hor',name:'Sítio Vale Verde',terms:7}],
     customers:[{id:'mc',name:'Mercado Central',terms:7,cnpj:'34502167000172'},{id:'sa',name:'Sacolão Avenida',terms:7,cnpj:'41827360000149'},{id:'rs',name:'Restaurante Sabor da Terra',terms:0,cnpj:'50736481000176'},{id:'mb',name:'Mercearia do Bairro',terms:0,cnpj:'61209347000133'}],
@@ -564,7 +564,7 @@ const lvIc={err:'alert',warn:'alert',ok:'check',opp:'bulb',info:'clock'};
 const TODAY_LONG=new Date(TODAY+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
 
 /* ========== operação multiponto: pontos, cargas e perfis ========== */
-const ROLES={op:{nome:'Operador do ponto',user:'Antônio',desc:'Pedidos, cargas, estoque e vendas do seu ponto'},adm:{nome:'Administração central',user:'Marta',desc:'Todos os pontos, divergências e configurações'},prod:{nome:'Produtor',user:'Luiz',desc:'Volume enviado, vendido e desempenho dos pontos'}};
+const ROLES={op:{nome:'Operador do ponto',user:'Márcio',desc:'Pedidos, cargas, estoque e vendas do seu ponto'},adm:{nome:'Administração central',user:'Marta',desc:'Todos os pontos, divergências e configurações'},prod:{nome:'Produtor',user:'Luiz',desc:'Volume enviado, vendido e desempenho dos pontos'}};
 const pdvLabel=p=>p.name+' · '+p.local;
 const pdvById=id=>S.pdvs.find(p=>p.id===id);
 const myPdv=()=>pdvById('sp');
@@ -572,10 +572,10 @@ const myLabel=()=>pdvLabel(myPdv());
 const pdvShort=id=>({sp:'São Paulo',rec:'Recife',ssa:'Salvador'})[id]||(pdvById(id)||{}).name||'';
 const pdvOfOrder=o=>(S.pdvs.find(p=>pdvLabel(p)===o.pdv)||{}).id||'sp';
 function seedOps(){
-  S.pdvs=[{id:'sp',name:'CEAGESP São Paulo',local:'Box 14',city:'São Paulo/SP',resp:'Antônio',sync:TODAY,syncH:'agora'},
+  S.pdvs=[{id:'sp',name:'CEAGESP São Paulo',local:'Box 14',city:'São Paulo/SP',resp:'Márcio',sync:TODAY,syncH:'agora'},
     {id:'rec',name:'CEASA Recife',local:'Pedra 22',city:'Recife/PE',resp:'Carla',sync:dayStr(-2),syncH:'17:40',stock:{tmy:180,plm:90,kei:40,ken:25,had:60,esp:50,ros:30,uba:70},rev7:38400,cx7:1650,receber:9200,rec7:31800,perdas:420,prev7:35600,vencido:2100,days7:[4900,5600,5200,6100,5300,6000,5300]},
     {id:'ssa',name:'CEASA Salvador',local:'Box 7',city:'Salvador/BA',resp:'Rafael',sync:TODAY,syncH:'09:15',stock:{tmy:140,plm:70,kei:12,ken:30,had:45,esp:38,ros:22,uba:55},rev7:29100,cx7:1240,receber:6100,rec7:24600,perdas:610,prev7:31200,vencido:900,days7:[3800,4300,4100,4500,3900,4600,3900]}];
-  S.users=[{nome:'Antônio',perfil:'op',pdv:'sp'},{nome:'Carla',perfil:'op',pdv:'rec'},{nome:'Rafael',perfil:'op',pdv:'ssa'},{nome:'Marta',perfil:'adm'},{nome:'Luiz',perfil:'prod'}];
+  S.users=[{nome:'Márcio',perfil:'op',pdv:'sp'},{nome:'Carla',perfil:'op',pdv:'rec'},{nome:'Rafael',perfil:'op',pdv:'ssa'},{nome:'Marta',perfil:'adm'},{nome:'Luiz',perfil:'prod'}];
   const it=(pid,cal,qty)=>({pid,cal,qty});
   S.cargas=[
     {id:'CG-0311',pdv:'sp',saida:dayStr(-2),prev:TODAY,st:'chegou',placa:'RPE-4F21',items:[it('tmy','8',240),it('plm','9',120),it('kei','9',80)]},
@@ -1008,7 +1008,7 @@ function makeOrder(p){const num='PED-'+TODAY.slice(0,4)+'-'+String(S.orderSeq++)
   if(o.co.situacao!=='Ativa')o.audit.push({at:p.at,ev:'Emitido com situação cadastral “'+o.co.situacao+'” sinalizada'});
   o.msg=waMsg(o);S.orders.push(o);return o}
 function seedOrders(){S.orderSeq=120;
-  const mk=(d,cnpj,items,obs,co,wa)=>{const date=dayStr(d),at=fmtY(date)+' às '+pad(8+(-d%5))+':'+pad(10+(-d*7)%50),o=makeOrder({date,at,cnpj,co:co||REG[cnpj],src:{fonte:'Base cadastral simulada do protótipo',at,cache:false},pdv:S.biz.pdv,resp:'Antônio',items,entrega:addDays(date,2),localLabel:'Endereço da empresa',cond:'14 dias',obs});
+  const mk=(d,cnpj,items,obs,co,wa)=>{const date=dayStr(d),at=fmtY(date)+' às '+pad(8+(-d%5))+':'+pad(10+(-d*7)%50),o=makeOrder({date,at,cnpj,co:co||REG[cnpj],src:{fonte:'Base cadastral simulada do protótipo',at,cache:false},pdv:S.biz.pdv,resp:'Márcio',items,entrega:addDays(date,2),localLabel:'Endereço da empresa',cond:'14 dias',obs});
     o.sends.push({n:1,at,st:wa});o.wa=wa;o.audit.push({at,ev:wa==='enviado'?'Mensagem entregue à plataforma do WhatsApp (simulado) · tentativa 1':'Falha no envio ao WhatsApp · tentativa 1 · pedido mantido'})};
   const it=(pid,cal,qty,peso=6,emb='Caixa de papelão')=>({pid,cal,qty,unit:'cx',emb,peso});
   mk(-6,'34502167000172',[it('tmy','8',120),it('plm','9',60)],'',{...REG['34502167000172'],numero:'1450',complemento:'Loja 2'},'enviado');
@@ -1523,7 +1523,7 @@ window.addEventListener('popstate',()=>{if(hashLock)return;const h=location.hash
     ui.flow=null;ui.screen=SCR[h]&&allowed(h)?h:ui.screen;render();return}
   if(SCR[h]&&allowed(h)&&h!==ui.screen){ui.screen=h;render()}});
 function save(){try{localStorage.setItem('ceasaia',JSON.stringify(S))}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem('ceasaia')||'null');if(s&&s.v===9){S=s;return}}catch(e){}seed()}
+function load(){try{const s=JSON.parse((localStorage.getItem('ceasaia')||'null').replace(/Ant\u00f4nio|Antônio/g,'Márcio'));if(s&&s.v===9){S=s;return}}catch(e){}seed()}
 function confirmModal(title,lines,note,ok,fn){ui.modal={title,body:`<dl class="kv" style="margin-top:14px">${lines.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${note?`<p class="note">${note}</p>`:''}`,ok,fn};render()}
 function setPath(obj,path,v){const k=path.split('.');let o=obj;for(let i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=v}
 function ordDetailHTML(o){const c=o.co;
